@@ -1,4 +1,4 @@
-# TC300PGS DMA/ADC/串口 HAL 模板代码
+# Code_Template DMA/ADC/串口 HAL 模板代码
 
 适用工程：本目录 Keil 工程（STM32F103C8，HAL 库，主频 64MHz，PCLK2 = 64MHz）。
 `stm32f1xx_hal_conf.h` 中 `HAL_ADC_MODULE_ENABLED`、`HAL_DMA_MODULE_ENABLED`、

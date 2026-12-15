@@ -69,6 +69,7 @@ HAL_StatusTypeDef HWDMA_Config(DMA_Channel_TypeDef *ch_instance,DMA_HandleTypeDe
     {
         __HAL_RCC_DMA1_CLK_ENABLE();       /* 使能DMA时钟 */
         handle->Instance = ch_instance;    /* DMA通道实例 */
+        handle->Init = *init;              /* DMA通道初始化参数 */
         if(HAL_DMA_Init(handle) != HAL_OK) /* 初始化DMA通道 */
         {
             status = HAL_ERROR;

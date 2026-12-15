@@ -13,3 +13,7 @@
 *.uvguix*
 .vscode/
 Thumbs.db
+Project/Objects/
+Project/Listings/
+Project/DebugConfig/
+Project/build_verify.log

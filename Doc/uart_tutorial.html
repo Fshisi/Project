@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>STM32F103 HAL 串口模板教程 · TC300PGS</title>
+<title>STM32F103 HAL 串口模板教程 · Code_Template</title>
 <style>
   :root {
     --bg: #f6f7fa;
@@ -156,7 +156,7 @@
 <header class="hero">
   <h1>STM32F103 HAL 串口模板教程</h1>
   <p>阻塞发送 + 中断发送 + RXNE 逐字节接收（环形缓冲）+ IDLE 空闲判帧 —— 一套可直接抄走的自包含模板</p>
-  <div class="meta">适用工程：TC300PGS（STM32F103CB · HSI×PLL = SYSCLK 64MHz · USART1 挂 APB2/PCLK2 = 64MHz）· HAL 库 · Keil AC5 · 整理自 2026-11-18 对话教程</div>
+  <div class="meta">适用工程：Code_Template（STM32F103CB · HSI×PLL = SYSCLK 64MHz · USART1 挂 APB2/PCLK2 = 64MHz）· HAL 库 · Keil AC5 · 整理自 2026-11-18 对话教程</div>
 </header>
 
 <nav class="toc">
@@ -355,7 +355,7 @@
   <div class="warn"><b>工程当前版本已知差异（2026-11-19 记录）</b>：工程内 <code class="inline">uart.c</code> 的 <code class="inline">USART1_IRQHandler</code> 里判断的是 <code class="inline">UART_FLAG_RXNE</code>，而置帧标志的本意是 <b>IDLE</b>——RXNE 分支在 HAL 收走字节后通常已为假，帧标志可能永远不会置位，应改为 <code class="inline">__HAL_UART_GET_FLAG(&amp;huart1, UART_FLAG_IDLE)</code>；另外 <code class="inline">uart.h</code> 未声明 <code class="inline">UART_Init(uint16_t)</code> / <code class="inline">UART1_SendStr_IT</code>，调用处会报隐式声明。改不改、怎么改由你决定，模板原版以上文为准。</div>
 </section>
 
-<footer>整理自 2026-11-18 WorkBuddy 对话教程 · TC300PGS / Doc · 本文件可随工程入库</footer>
+<footer>整理自 2026-11-18 WorkBuddy 对话教程 · Code_Template / Doc · 本文件可随工程入库</footer>
 
 </div>
 

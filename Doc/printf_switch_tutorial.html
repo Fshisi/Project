@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>printf 总开关教程（ESP32 风格） · TC300PGS</title>
+<title>printf 总开关教程（ESP32 风格） · Code_Template</title>
 <style>
   :root {
     --bg: #f6f7fa;
@@ -156,7 +156,7 @@
 <header class="hero">
   <h1>printf 总开关教程（ESP32 风格）</h1>
   <p>一个宏开关控制全工程日志：开着正常输出，关掉整机静默——代码里的 printf 一个都不用注释、不用删</p>
-  <div class="meta">适用工程：TC300PGS（Keil AC5 · HAL 库）· 整理自 2026-11-19 对话教程 · 三种方法均给出可直接粘贴的代码</div>
+  <div class="meta">适用工程：Code_Template（Keil AC5 · HAL 库）· 整理自 2026-11-19 对话教程 · 三种方法均给出可直接粘贴的代码</div>
 </header>
 
 <nav class="toc">
@@ -338,7 +338,7 @@ int fputc(int ch, FILE *f)
     <pre class="code">STM32F103xB,USE_HAL_DRIVER,LOG_ENABLE=0</pre>
   </div>
   <ul>
-    <li>这样处理后，源码里的默认值让位给编译选项——调试版/发布版可以做成<b>两个 Target</b>（比如 <code class="inline">TC300PGS</code> 开日志、<code class="inline">TC300PGS_Release</code> 关日志），切 Target 就切日志，源码永远不动</li>
+    <li>这样处理后，源码里的默认值让位给编译选项——调试版/发布版可以做成<b>两个 Target</b>（比如 <code class="inline">Code_Template</code> 开日志、<code class="inline">Code_Template_Release</code> 关日志），切 Target 就切日志，源码永远不动</li>
     <li>没有这层 <code class="inline">#ifndef</code> 时，编译选项里的定义会和源码里的 <code class="inline">#define</code> 冲突告警（宏重定义）</li>
     <li>如果 AC5 在 C90 严格模式下对 <code class="inline">__VA_ARGS__</code> 报错：Options → C/C++ → 把 C 标准选成 <b>C99</b>（或保持默认的 GNU 扩展模式）</li>
   </ul>
@@ -370,7 +370,7 @@ int fputc(int ch, FILE *f)
     <tr><td>适合</td><td>现成代码、调试期临时静音</td><td>新代码从第一天就用</td><td>正式项目长期维护</td></tr>
   </table>
 
-  <h3>接入 TC300PGS 的三步</h3>
+  <h3>接入 Code_Template 的三步</h3>
   <ol>
     <li><code class="inline">uart.h</code>：粘贴第 2/3/4 节的开关宏（推荐直接上方法三的分级版，把 <code class="inline">LOG_ENABLE</code> 那段换成带 <code class="inline">#ifndef</code> 的版本）</li>
     <li><code class="inline">uart.c</code>：粘贴方法一的 <code class="inline">fputc</code>（它是 LOG 打开时的物理出口，两者配合：fputc 挂串口、LOG 管开关）</li>
@@ -379,7 +379,7 @@ int fputc(int ch, FILE *f)
   <div class="tip">记住分工：<b>fputc 负责"日志从哪出去"，LOG 宏负责"日志生不出生"</b>。两个开关叠用，就是 ESP32 的完整体验——写代码时随手 LOG，交付前一个宏全静默，一行源码都不用回改。</div>
 </section>
 
-<footer>TC300PGS · printf 总开关教程 · 2026-11-19 整理 · 单文件离线可看</footer>
+<footer>Code_Template · printf 总开关教程 · 2026-11-19 整理 · 单文件离线可看</footer>
 </div>
 
 <script>
